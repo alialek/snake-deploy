@@ -4,3 +4,4 @@ scores.json
 snake-server
 server/main
 *.log
+.vercel

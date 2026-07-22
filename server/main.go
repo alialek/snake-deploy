@@ -133,6 +133,6 @@ func main() {
 		port = "8080"
 	}
 
-	fmt.Printf("Server running on http://localhost:%s\n", port)
-	log.Fatal(http.ListenAndServe(":"+port, nil))
+	fmt.Printf("Server running on http://0.0.0.0:%s\n", port)
+	log.Fatal(http.ListenAndServe("0.0.0.0:"+port, nil))
 }

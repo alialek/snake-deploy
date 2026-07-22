@@ -1,0 +1,6 @@
+node_modules/
+dist/
+scores.json
+snake-server
+server/main
+*.log

@@ -8,8 +8,6 @@ import { Badge } from '@/components/ui/badge'
 import SnakeCanvas from '@/components/SnakeCanvas'
 import Leaderboard from '@/components/Leaderboard'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
-
 export default function App() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
@@ -37,7 +35,7 @@ export default function App() {
   const saveScore = async () => {
     if (!playerName.trim()) return
     try {
-      await fetch(`${API_URL}/api/scores`, {
+      await fetch('/api/scores', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: playerName.trim(), score: finalScore }),

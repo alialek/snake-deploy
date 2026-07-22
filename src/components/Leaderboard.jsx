@@ -2,15 +2,13 @@ import { useEffect, useState } from 'react'
 import { Trophy, Medal } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
-
 export default function Leaderboard({ refreshKey }) {
   const [scores, setScores] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     setLoading(true)
-    fetch(`${API_URL}/api/scores`)
+    fetch('/api/scores')
       .then((r) => r.json())
       .then((data) => {
         setScores(data.scores || [])
